@@ -1,0 +1,33 @@
+body{
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    background-color: brown;
+}
+
+.mainWrap{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+header{
+    background-color: aqua;
+    height: 15%;
+    max-height: 100px;
+    width: 100%;
+}
+
+.sidebar{
+    background-color: blue;
+    max-width: 400px;
+    width: 20%;
+    height: 100%;
+}
+
+main{
+    background-color: antiquewhite;
+}
+
