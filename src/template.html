@@ -9,35 +9,36 @@
     <div class="sidebar">
         <div class="sidebarAdminBox">
             <div class="sidebarAdminLeft">
-                <i class="adminAvatar"></i>
-                <p class="adminName"></p>
+                <div class="adminAvatarBox">        
+                </div>
+                <p class="adminName">Sinon</p>
             </div>
             <div class="sidebarAdminRight">
-                <i class="addItemBtn"></i>
-                <i class="sidebarSwich"></i>
+                <div class="addItemBtn"></div>
+                <div class="sidebarSwich"></div>
             </div>
         </div>
-        <div class="sidebarCheckBox">
         <h1>查看</h1>
+        <div class="sidebarCheckBox">
             <div class="sidebarCheckCard">
-                <i class="checkCardIcon1"></i>
+                <div class="checkCardIcon1"></div>
                 <h2>所有</h2>
-                <p class="checkCardNum"></p>
+                <p class="checkCardNum">999</p>
             </div>
             <div class="sidebarCheckCard">
-                <i class="checkCardIcon2"></i>
+                <div class="checkCardIcon2"></div>
                 <h2>今天</h2>
-                <p class="checkCardNum"></p>
+                <p class="checkCardNum">66</p>
             </div>
             <div class="sidebarCheckCard">
-                <i class="checkCardIcon3"></i>
+                <div class="checkCardIcon3"></div>
                 <h2>重要</h2>
-                <p class="checkCardNum"></p>
+                <p class="checkCardNum">25</p>
             </div>
-            <div>
-                <i class="checkCardIcon4"></i>
+            <div class="sidebarCheckCard">
+                <div class="checkCardIcon4"></div>
                 <h2>已完成</h2>
-                <p class="checkCardNum"></p>
+                <p class="checkCardNum">1</p>
             </div>
         </div>
         <h1>待办项目</h1>
@@ -45,7 +46,7 @@
             <div class="sidebarItemCard">
                 <span>#</span>
                 <h2>To-do-list</h2>
-                <p class="sidebarCardNum"></p>
+                <p class="sidebarCardNum">2</p>
             </div>
         </div>
     </div>
@@ -71,23 +72,43 @@
         </header>
         <main>
             <div class="taskCard">
-                <div class="taskStatus"></div>
                 <div class="taskMain">
-                    <h1 class="taskTitle"></h1>
-                    <p class="taskDescribe"></p>
-                    <div>
-                        <p class="taskData"></p>
-                        <!-- <div class="taskTagBox">
-                            <p>tag</p>
-                        </div> -->
+                    <input class="taskStatus" type="checkbox" name="" id="">
+                    <div class="taskInformation">
+                        <div class="taskText">
+                            <h1 class="taskTitle">添加筛选任务功能</h1>
+                            <p class="taskDescribe">：在项目中添加按时间，重要性筛选的功能</p>
+                        </div>
+                        <div>
+                            <p class="taskData">3月13日</p>
+                            <!-- <div class="taskTagBox">
+                                <p>tag</p>
+                            </div> -->
+                        </div>
                     </div>
                 </div>
                 <div class="taskChangeBtnBox">
-                    <i class="taskChangeDataBtn"></i>
-                    <i class="taskChangeBtn"></i>
-                    <i class="taskDeleteBtn"></i>
+                    <!-- <div class="taskChangeDataBtn"></div> -->
+                    <div class="taskChangeBtn"></div>
+                    <div class="taskDeleteBtn"></div>
                 </div>
             </div>
+            <div class="taskCard">
+                <div class="taskMain">
+                    <input class="taskStatus" type="checkbox" name="" id="">
+                    <div class="taskInformation">
+                        <div class="taskText">
+                            <h1 class="taskTitle">完成项目js设置</h1>
+                            <p class="taskDescribe">：优先写卡片生成逻辑</p>
+                        </div>
+                        <div>
+                            <p class="taskData">3月13日</p>
+                            <!-- <div class="taskTagBox">
+                                <p>tag</p>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
         </main>
     </div>
 </body>
