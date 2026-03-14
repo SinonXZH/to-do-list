@@ -1,0 +1,15 @@
+.sidebarItemCard:hover .sidebarCardNum{
+    color: transparent;
+}
+
+.sidebarItemCard:hover .icon-close0{
+    fill: black;
+}
+
+.sidebarItemDeleteBtn:hover .icon-close0{
+    fill:red;
+}
+
+.taskDeleteBtn:hover .icon-close1{
+    fill:red;
+}

@@ -44,16 +44,24 @@
         <h1>待办项目</h1>
         <div class="sidebarItemBox">
             <div class="sidebarItemCard">
-                <span>#</span>
+                <span style="color: blue;">#</span>
                 <h2>To-do-list</h2>
                 <p class="sidebarCardNum">2</p>
+                <div class="sidebarItemDeleteBtn">
+                    <svg class="icon-close0" viewBox="0 0 512.021 512.021">
+                        <path d="M301.258,256.01L502.645,54.645c12.501-12.501,12.501-32.769,0-45.269c-12.501-12.501-32.769-12.501-45.269,0l0,0
+                        L256.01,210.762L54.645,9.376c-12.501-12.501-32.769-12.501-45.269,0s-12.501,32.769,0,45.269L210.762,256.01L9.376,457.376
+                        c-12.501,12.501-12.501,32.769,0,45.269s32.769,12.501,45.269,0L256.01,301.258l201.365,201.387
+                        c12.501,12.501,32.769,12.501,45.269,0c12.501-12.501,12.501-32.769,0-45.269L301.258,256.01z"/>
+                    </svg>
+                </div>
             </div>
         </div>
     </div>
     <div class="mainWrap">
         <header>
             <div class="headerLeft">
-                <h1 class="headerItemName">任务名字</h1>
+                <h1 class="headerItemName">项目名字</h1>
             </div>
             <div class="headerRight">
                 <!-- <div class="headerSelectSort">
@@ -90,7 +98,14 @@
                 <div class="taskChangeBtnBox">
                     <!-- <div class="taskChangeDataBtn"></div> -->
                     <div class="taskChangeBtn"></div>
-                    <div class="taskDeleteBtn"></div>
+                    <div class="taskDeleteBtn">
+                        <svg class="icon-close1" viewBox="0 0 512.021 512.021">
+                            <path d="M301.258,256.01L502.645,54.645c12.501-12.501,12.501-32.769,0-45.269c-12.501-12.501-32.769-12.501-45.269,0l0,0
+                            L256.01,210.762L54.645,9.376c-12.501-12.501-32.769-12.501-45.269,0s-12.501,32.769,0,45.269L210.762,256.01L9.376,457.376
+                            c-12.501,12.501-12.501,32.769,0,45.269s32.769,12.501,45.269,0L256.01,301.258l201.365,201.387
+                            c12.501,12.501,32.769,12.501,45.269,0c12.501-12.501,12.501-32.769,0-45.269L301.258,256.01z"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
             <div class="taskCard">
@@ -110,6 +125,60 @@
                     </div>
                 </div>
         </main>
+        <div class="taskModelWrap">
+            <div class="taskModel">
+                <h1>新的任务</h1>
+                <form class="taskForm">
+                    <div class="taskTitleWrap">
+                        <h2>标题</h2>
+                        <input type="text" name="title" id="taskTitle">
+                    </div>
+                    <div class="taskDescripeWrap">
+                        <h2>描述</h2>
+                        <input type="text" name="describe" id="taskDescription">
+                    </div>
+                    <div class="taskWrap">
+                        <div>
+                            <h2>截止日期</h2>
+                            <input type="date" name="date">
+                        </div>
+                        <div>
+                            <h2>重要性</h2>
+                            <select name="importance">
+                                <option value="low">低</option>
+                                <option value="medium">中</option>
+                                <option value="high">高</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="taskBtnBox">
+                        <button>取消</button>
+                        <button type="submit">添加</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="itemModelWrap">
+            <div class="itemModel">
+                <h1>新的项目</h1>
+                <form class="itemForm">
+                    <div class="itemFormWrap">
+                        <div class="itemDescripeWrap">
+                            <h2>颜色</h2>
+                            <input type="color" name="color" id="itemColor">
+                        </div>
+                        <div class="itemTitleWrap">
+                            <h2>标题</h2>
+                            <input type="text" name="title" id="itemTitle">
+                        </div>
+                    </div>
+                    <div class="itemBtnBox">
+                        <button>取消</button>
+                        <button type="submit">添加</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 </body>
 </html>

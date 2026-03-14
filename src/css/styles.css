@@ -8,7 +8,7 @@ body{
 
 .sidebar{
     z-index: 10;
-    box-shadow: 4px 0 5px rgb(205, 200, 200);
+    box-shadow: 4px 0 5px rgba(0,0,0,0.15);
     background-color: rgba(0,0,0,0.03);
     max-width: 300px;
     width: 20%;
@@ -92,6 +92,36 @@ body{
     font-size: 12px;
     font-weight: 100;
 }
+/* 页边栏item数字和删除按钮 */
+.sidebarItemDeleteBtn{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 0;
+    width: 20px;
+    height: 18px;
+}
+
+.icon-close0{
+    width: 10px;
+    height: 10px;
+    fill: transparent;
+}
+
+.sidebarItemCard{
+    position: relative;
+}
+
+.sidebarItemCard>p{
+    position:absolute;
+    right: 0;
+    width: 20px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 100;
+}
+/* ********* */
 
 .checkCardIcon1, .checkCardIcon2, .checkCardIcon3, .checkCardIcon4{
     background-repeat: no-repeat;
@@ -235,19 +265,126 @@ main{
     flex-direction: row;
 }
 
+.taskDeleteBtn{
+    height: 30px;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-close1{
+    width: 14px;
+}
+
 .taskChangeBtn{
     background-image: url(../images/main/change.png);
     background-size: 15px;
 }
 
-.taskDeleteBtn{
-    background-image: url(../images/main/delete.png);
-    background-size: 20px;
-}
-
-.taskChangeBtn, .taskDeleteBtn{
+.taskChangeBtn{
     width: 30px;
     height: 30px;
     background-repeat: no-repeat;
     background-position: center;
+}
+
+.taskModelWrap, .itemModelWrap{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 300px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.taskModel, .itemModel{
+    background-color: white;
+    width: 300px;
+    padding: 20px;
+    border: 1px solid rgb(205, 200, 200);
+    border-radius: 15px;
+    box-shadow: 1px 1px 5px rgb(205, 200, 200);
+}
+
+.taskForm, .itemForm{
+    display: flex;
+    flex-direction: column;
+}
+
+.taskForm h2, .itemForm h2{
+    height: 20px;
+    font-size: 16px;
+    color: grey;
+    margin-bottom: 3px;
+    margin-top: 5px;
+}
+
+.taskModel>h1, .itemModel>h1{
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+}
+
+.taskForm input,select[name="importance"]{
+    width: 100%;
+    border-radius: 5px;
+    height: 30px;
+}
+
+.taskWrap{
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+}
+
+.taskWrap>div{
+    flex: 1;
+}
+
+input[name="describe"]{
+    height: 60px;
+}
+
+.taskBtnBox, .itemBtnBox{
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 14px;
+    height: 60px;
+}
+
+.taskBtnBox button, .itemBtnBox button{
+    border-radius: 4px;
+    width: 70px;
+    height: 30px;
+}
+
+.taskBtnBox button[type="submit"], .itemBtnBox button[type="submit"]{
+    color: white;
+    background: #3b82f6;
+}
+
+.itemFormWrap{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.itemForm input{
+    border-radius: 5px;
+    height: 30px;
+}
+
+/* template */
+.taskModelWrap{
+    display: none;
+}
+
+.itemModelWrap{
+    display: none;
 }
