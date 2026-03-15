@@ -20,7 +20,7 @@
         </div>
         <h1>查看</h1>
         <div class="sidebarCheckBox">
-            <div class="sidebarCheckCard">
+            <div class="sidebarCheckCard selectorAll">
                 <div class="checkCardIcon1"></div>
                 <h2>所有</h2>
                 <p class="checkCardNum">999</p>
@@ -108,22 +108,6 @@
                     </div>
                 </div>
             </div>
-            <div class="taskCard">
-                <div class="taskMain">
-                    <input class="taskStatus" type="checkbox" name="" id="">
-                    <div class="taskInformation">
-                        <div class="taskText">
-                            <h1 class="taskTitle">完成项目js设置</h1>
-                            <p class="taskDescribe">：优先写卡片生成逻辑</p>
-                        </div>
-                        <div>
-                            <p class="taskData">3月13日</p>
-                            <!-- <div class="taskTagBox">
-                                <p>tag</p>
-                            </div> -->
-                        </div>
-                    </div>
-                </div>
         </main>
         <div class="taskModelWrap">
             <div class="taskModel">
@@ -131,7 +115,7 @@
                 <form class="taskForm">
                     <div class="taskTitleWrap">
                         <h2>标题</h2>
-                        <input type="text" name="title" id="taskTitle">
+                        <input type="text" name="title" id="taskTitle" required>
                     </div>
                     <div class="taskDescripeWrap">
                         <h2>描述</h2>
@@ -140,7 +124,7 @@
                     <div class="taskWrap">
                         <div>
                             <h2>截止日期</h2>
-                            <input type="date" name="date">
+                            <input type="date" name="data">
                         </div>
                         <div>
                             <h2>重要性</h2>
@@ -152,8 +136,8 @@
                         </div>
                     </div>
                     <div class="taskBtnBox">
-                        <button>取消</button>
-                        <button type="submit">添加</button>
+                        <button class="taskFormCannalBtn">取消</button>
+                        <button class="taskFormSubmitBtn" type="submit">添加</button>
                     </div>
                 </form>
             </div>
@@ -173,8 +157,8 @@
                         </div>
                     </div>
                     <div class="itemBtnBox">
-                        <button>取消</button>
-                        <button type="submit">添加</button>
+                        <button class="itemFormCannalBtn">取消</button>
+                        <button class="itemFormSubmitBtn" type="submit">添加</button>
                     </div>
                 </form>
             </div>

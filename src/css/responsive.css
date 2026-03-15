@@ -13,3 +13,9 @@
 .taskDeleteBtn:hover .icon-close1{
     fill:red;
 }
+
+.visible.taskModelWrap,
+.visible.itemModelWrap{
+    display: flex;
+}
+

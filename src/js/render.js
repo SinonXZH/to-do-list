@@ -1,5 +1,14 @@
+//render.js
 export class Render{
-    addTask(task, fatherBox){
+    constructor (items){
+        this.itemsArray = items;
+        this.currentItem = null;
+        this.taskBox = document.querySelector("main");
+        this.itemBox = document.querySelector(".sidebarItemBox");
+        this.selectorAll = document.querySelector(".selectorAll");
+    }
+
+    addTask(task){
         const card = document.createElement("div");
         card.className = "taskCard";
 
@@ -12,39 +21,92 @@ export class Render{
                     <p class="taskDescribe">：${task.describe}</p>
                 </div>
                 <div>
-                    <p class="taskData">${task.data}</p>
+                    <p class="taskData">${task.date}</p>
                 </div>
             </div>
         </div>
         <div class="taskChangeBtnBox">
             <div class="taskChangeBtn"></div>
-            <div class="taskDeleteBtn"></div>
+            <div class="taskDeleteBtn">
+                <svg class="icon-close1" viewBox="0 0 512.021 512.021">
+                    <path d="M301.258,256.01L502.645,54.645c12.501-12.501,12.501-32.769,0-45.269c-12.501-12.501-32.769-12.501-45.269,0l0,0
+                    L256.01,210.762L54.645,9.376c-12.501-12.501-32.769-12.501-45.269,0s-12.501,32.769,0,45.269L210.762,256.01L9.376,457.376
+                    c-12.501,12.501-12.501,32.769,0,45.269s32.769,12.501,45.269,0L256.01,301.258l201.365,201.387
+                    c12.501,12.501,32.769,12.501,45.269,0c12.501-12.501,12.501-32.769,0-45.269L301.258,256.01z"/>
+                </svg>
+            </div>
         </div>
         `
 
-        fatherBox.appendChild(card);
+        this.taskBox.appendChild(card);
     }
 
-    addItem (item, fatherBox){
+
+
+    addItem (item){
+
         const card = document.createElement("div");
+        card.dataset.id = item.id;
+
         card.className = "sidebarItemCard"
 
         card.innerHTML = `
         <span style="color: ${item.color};">#</span>
-        <h2>To-do-list</h2>
+        <h2>${item.name}</h2>
         <p class="sidebarCardNum">${item.tasks.length}</p>
+        <div class="sidebarItemDeleteBtn">
+            <svg class="icon-close0" viewBox="0 0 512.021 512.021">
+                <path d="M301.258,256.01L502.645,54.645c12.501-12.501,12.501-32.769,0-45.269c-12.501-12.501-32.769-12.501-45.269,0l0,0
+                L256.01,210.762L54.645,9.376c-12.501-12.501-32.769-12.501-45.269,0s-12.501,32.769,0,45.269L210.762,256.01L9.376,457.376
+                c-12.501,12.501-12.501,32.769,0,45.269s32.769,12.501,45.269,0L256.01,301.258l201.365,201.387
+                c12.501,12.501,32.769,12.501,45.269,0c12.501-12.501,12.501-32.769,0-45.269L301.258,256.01z"/>
+            </svg>
+        </div>
         `
 
-        fatherBox.appendChild(card);
+        //点击删除按钮的事件
+        const deleteBtn = card.querySelector(".sidebarItemDeleteBtn");
+
+        deleteBtn.addEventListener('click', (e) =>{
+            e.stopPropagation();
+            card.remove();
+
+            this.itemsArray.deleteItem(item.id);
+
+            this.currentItem = 'ALL';//删除card的时候指向'全部选择器'
+            this.renderSelector(this.currentItem, this.itemsArray.items)//然后刷新页面
+        })
+
+        //点击卡片的事件
+        card.addEventListener('click', ()=>{
+            if (item != this.currentItem){
+                this.taskBox.innerHTML = "";
+                this.renderTasks(item);
+                this.currentItem = item;
+            }
+        })
+
+        this.itemBox.appendChild(card);
     }
 
-    clearBox (box){
-        box.innerHTML = "";
+    removeTask(id){
+        this.tasks = this.tasks.filter(task => task.id != id);
     }
 
-    renderTasks(item, fatherBox){
+    renderTasks(item){
         item.tasks.forEach(e => {
-            this.addTask(e, fatherBox);
+            this.addTask(e);
         });
+    }
+
+    renderSelector(selector, items){
+        switch (selector) {
+            case 'ALL':
+                this.taskBox.innerHTML = '';
+                items.forEach((e) =>{
+                    this.renderTasks(e);
+                })
+                break;
+        }
     }
 }

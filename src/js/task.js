@@ -1,7 +1,7 @@
 class Task{
-    constructor(title, describe, data, importance){
+    constructor(title = 'defualt', describe = '', date = '114', importance = "low"){
         this.title = title;
-        this.data = data;
+        this.date = date;
         this.describe = describe;
         this.status = false;
         this.importance = importance;
@@ -14,11 +14,11 @@ class Task{
 }
 
 class Item{
-    constructor(name, color, id){
+    constructor(name, color){
         this.tasks = [];
         this.name = name;
         this.color = color;
-        this.id = id;
+        this.id = crypto.randomUUID();
     }
 
     addTask (task){
