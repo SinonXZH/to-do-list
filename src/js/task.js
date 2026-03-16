@@ -1,10 +1,11 @@
 class Task{
-    constructor(title = 'defualt', describe = '', date = '114', importance = "low"){
+    constructor(title = 'defualt', describe = '', date = '114', importance = "low", itemId = null){
         this.title = title;
         this.date = date;
         this.describe = describe;
         this.status = false;
         this.importance = importance;
+        this.itemId = itemId;
         this.id = crypto.randomUUID();
     }
 

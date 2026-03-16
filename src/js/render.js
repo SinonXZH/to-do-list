@@ -3,9 +3,10 @@ export class Render{
     constructor (items){
         this.itemsArray = items;
         this.currentItem = null;
+        this.currentTask = null;
         this.taskBox = document.querySelector("main");
         this.itemBox = document.querySelector(".sidebarItemBox");
-        this.selectorAll = document.querySelector(".selectorAll");
+        this.taskFormSataus = "Add";
     }
 
     addTask(task){
@@ -37,6 +38,32 @@ export class Render{
             </div>
         </div>
         `
+        //点击删除按钮的事件
+        const deleteBtn = card.querySelector(".taskDeleteBtn");
+
+        deleteBtn.addEventListener('click', (e) =>{
+            e.stopPropagation();
+            card.remove();
+            
+            if (typeof this.currentItem != "string"){
+                this.currentItem.deleteTask(task.id);
+            }
+            else{
+                this.itemsArray.items.find(item => item.id == task.itemId).deleteTask(task.id);
+            }
+        })
+
+        const taskChangeBtn = card.querySelector(".taskChangeBtn");
+        
+        //点击修改按钮的事件
+        const taskModelWrap = document.querySelector(".taskModelWrap");
+
+        //呼出表单并改变表单状态和任务的指针
+        taskChangeBtn.addEventListener('click', () =>{
+            taskModelWrap.classList.add('visible');
+            this.taskFormSataus = 'Change';
+            this.currentTask = task;
+        })
 
         this.taskBox.appendChild(card);
     }
@@ -89,9 +116,9 @@ export class Render{
         this.itemBox.appendChild(card);
     }
 
-    removeTask(id){
-        this.tasks = this.tasks.filter(task => task.id != id);
-    }
+    // removeTask(id){
+    //     this.tasks = this.tasks.filter(task => task.id != id);
+    // }
 
     renderTasks(item){
         item.tasks.forEach(e => {

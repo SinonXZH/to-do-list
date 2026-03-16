@@ -12,6 +12,7 @@ const render = new Render(allItems);
 export function InitEvents (){
     addTask();
     addItem();
+    defaultSet();
 }
 
 function addTask (){
@@ -25,31 +26,53 @@ function addTask (){
     // 打开任务表单
     openTaskFormBtn.addEventListener('click', () => {
         taskModelWrap.classList.add('visible');
+        render.taskFormSataus = "Add";
     })
 
     // 关闭任务表单
     taskModelWrap.addEventListener('click', (e)=>{
-        if (e.target == e.currentTarget || e.target == taskFormCannalBtn){
+        if (e.target == e.currentTarget || e.target == taskFormCannalBtn || e.target == taskFormSubmitBtn){
             taskModelWrap.classList.remove('visible');
+            render.taskFormSataus = "Add";
         }
     })
 
     //提交任务表单获取任务信息
     taskForm.addEventListener('submit', (e)=>{
+
         e.preventDefault();
+        
+        //添加状态时候的任务表单
+        if (render.taskFormSataus == "Add"){
 
         const data = Object.fromEntries(new FormData(taskForm));
-
         const newTask = new Task(
             data.title,
             data.describe,
             data.date,
             data.importance,
+            render.currentItem.id
         )
 
         render.currentItem.tasks.push(newTask);//添加任务到item数组中
 
         render.addTask(newTask);
+        }
+
+        //修改状态时候的任务表单
+        //可以再存储一个currentCard提升性能，但是提升不大,这里直接全部刷新
+        if (render.taskFormSataus == "Change"){
+
+            const data = Object.fromEntries(new FormData(taskForm));
+
+            render.currentTask.title = data.title;
+            render.currentTask.describe = data.describe;
+            render.currentTask.date = data.date;
+            render.currentTask.importance = data.importance;
+
+            render.taskBox.innerHTML = "";
+            render.renderTasks(render.currentItem);
+        }
     })
 }
 
@@ -93,6 +116,20 @@ function addItem (){
         itemModelWrap.classList.remove('visible');
     })
 }
+
+function defaultSet (){
+
+    const defaultItem = new Item("默认项目", "black");
+    const defaultTask = new Task("默认任务", "四处点击试试吧!", "3月16日", defaultItem.id);
+
+    defaultItem.tasks.push(defaultTask);
+    render.itemsArray.items.push(defaultItem);
+
+    render.addItem(defaultItem);
+    render.addTask(defaultTask);
+}
+
+
 
 //如果在这里规定事件在render应用会触发交叉应用问题，所以直接写到render里
 // function addDeleteBtnEvent (deleteBtn, deleteBox){
