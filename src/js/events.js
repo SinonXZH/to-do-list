@@ -4,6 +4,7 @@ import {Render} from "../js/render.js";
 import {Task, Item, Items} from "../js/task.js";
 
 
+
 //currentItem储存在render中
 const allItems = new Items();
 const render = new Render(allItems);
@@ -25,15 +26,20 @@ function addTask (){
 
     // 打开任务表单
     openTaskFormBtn.addEventListener('click', () => {
-        taskModelWrap.classList.add('visible');
-        render.taskFormSataus = "Add";
+        if (typeof render.currentItem != "string"){
+            taskModelWrap.classList.add('visible');
+            render.taskFormStatus = "Add";
+        }
+        else {
+            console.warn("添加任务时请选择对应的项目");
+        }
     })
 
     // 关闭任务表单
     taskModelWrap.addEventListener('click', (e)=>{
         if (e.target == e.currentTarget || e.target == taskFormCannalBtn || e.target == taskFormSubmitBtn){
             taskModelWrap.classList.remove('visible');
-            render.taskFormSataus = "Add";
+            render.taskFormStatus = "Add";
         }
     })
 
@@ -43,7 +49,7 @@ function addTask (){
         e.preventDefault();
         
         //添加状态时候的任务表单
-        if (render.taskFormSataus == "Add"){
+        if (render.taskFormStatus == "Add"){
 
         const data = Object.fromEntries(new FormData(taskForm));
         const newTask = new Task(
@@ -57,11 +63,16 @@ function addTask (){
         render.currentItem.tasks.push(newTask);//添加任务到item数组中
 
         render.addTask(newTask);
+
+        //通过dom中card的id和当前item的id找到对应计数器并改变
+        render.itemBox.querySelector(`[data-id="${render.currentItem.id}"]`)
+        .querySelector(".sidebarCardNum")
+        .innerHTML = render.currentItem.tasks.length;
         }
 
         //修改状态时候的任务表单
         //可以再存储一个currentCard提升性能，但是提升不大,这里直接全部刷新
-        if (render.taskFormSataus == "Change"){
+        if (render.taskFormStatus == "Change"){
 
             const data = Object.fromEntries(new FormData(taskForm));
 
@@ -127,6 +138,9 @@ function defaultSet (){
 
     render.addItem(defaultItem);
     render.addTask(defaultTask);
+
+    render.currentItem = defaultItem;
+    render.currentTask = defaultTask;
 }
 
 

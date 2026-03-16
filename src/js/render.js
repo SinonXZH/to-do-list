@@ -6,7 +6,11 @@ export class Render{
         this.currentTask = null;
         this.taskBox = document.querySelector("main");
         this.itemBox = document.querySelector(".sidebarItemBox");
-        this.taskFormSataus = "Add";
+        if (!this.taskBox || !this.itemBox) {
+        console.error("taskBox 或 itemBox 没有正确加载");
+        }
+        
+        this.taskFormStatus = "Add";
     }
 
     addTask(task){
@@ -45,12 +49,21 @@ export class Render{
             e.stopPropagation();
             card.remove();
             
+            //如果在item中则删除，如果在selector中则找到再删除
             if (typeof this.currentItem != "string"){
                 this.currentItem.deleteTask(task.id);
             }
             else{
                 this.itemsArray.items.find(item => item.id == task.itemId).deleteTask(task.id);
             }
+
+            //刷新计数器
+            this.itemBox.querySelector('data')
+            
+            //通过dom中card的id和当前item的id找到对应计数器并改变
+            this.itemBox.querySelector(`[data-id="${task.itemId.id}"]`)
+            .querySelector(".sidebarCardNum")
+            .innerHTML = this.currentItem.tasks.length;
         })
 
         const taskChangeBtn = card.querySelector(".taskChangeBtn");
@@ -61,14 +74,13 @@ export class Render{
         //呼出表单并改变表单状态和任务的指针
         taskChangeBtn.addEventListener('click', () =>{
             taskModelWrap.classList.add('visible');
-            this.taskFormSataus = 'Change';
+            this.taskFormStatus = 'Change';
             this.currentTask = task;
         })
 
         this.taskBox.appendChild(card);
     }
-
-
+    
 
     addItem (item){
 
