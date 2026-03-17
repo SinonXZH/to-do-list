@@ -14,6 +14,7 @@ export function InitEvents (){
     addTask();
     addItem();
     defaultSet();
+    selector();
 }
 
 function addTask (){
@@ -70,7 +71,7 @@ function addTask (){
         .innerHTML = render.currentItem.tasks.length;
 
         //后续可以打包成render的内部函数
-        render.selectorAllNum.innerHTML = render.itemsArray.items
+        render.selectorAll.querySelector(".selectorAll>p").innerHTML = render.itemsArray.items
         .map(item => item.tasks)
         .flat().length;
         }
@@ -89,6 +90,8 @@ function addTask (){
             render.taskBox.innerHTML = "";
             render.renderTasks(render.currentItem);
         }
+
+        console.log(render.itemsArray.items)
     })
 }
 
@@ -125,7 +128,9 @@ function addItem (){
 
         render.addItem(newItem);
 
+        render.removeCurrentItemActive();
         render.currentItem = newItem;
+        render.addCurrentItemActive();
 
         render.taskBox.innerHTML = "";//创建新项目时直接清空
         render.renderTasks(newItem);
@@ -138,7 +143,7 @@ function addItem (){
 function defaultSet (){
 
     const defaultItem = new Item("默认项目", "black");
-    const defaultTask = new Task("默认任务", "四处点击试试吧!", "3月16日", defaultItem.id);
+    const defaultTask = new Task("默认任务", "四处点击试试吧!", "3月16日", "low", defaultItem.id);
 
     defaultItem.tasks.push(defaultTask);
     render.itemsArray.items.push(defaultItem);
@@ -148,10 +153,21 @@ function defaultSet (){
 
     render.currentItem = defaultItem;
     render.currentTask = defaultTask;
+    render.addCurrentItemActive();
 
     console.log(render.currentItem,render.currentTask);
 }
 
+function selector (){
+    render.selectorAll.addEventListener("click", ()=>{
+        render.removeCurrentItemActive();
+        render.taskBox.innerHTML = "";
+        render.currentItem = "ALL";
+        render.addCurrentItemActive();
+        render.renderSelector();
+        render.headerItemName.textContent = "所有";
+    })
+}
 
 
 //如果在这里规定事件在render应用会触发交叉应用问题，所以直接写到render里

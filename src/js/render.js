@@ -7,10 +7,11 @@ export class Render{
 
         this.taskBox = document.querySelector("main");
         this.itemBox = document.querySelector(".sidebarItemBox");
-        this.selectorAllNum = document.querySelector(".selectorAllNum");
+
+        this.selectorAll = document.querySelector(".selectorAll");
         this.headerItemName = document.querySelector(".headerItemName");
         
-        if (!this.taskBox || !this.itemBox) {
+        if (!this.taskBox || !this.itemBox ) {
         console.error("taskBox 或 itemBox 没有正确加载");
         }
         
@@ -46,6 +47,19 @@ export class Render{
             </div>
         </div>
         `
+
+        switch (task.importance){
+            case "low":
+                card.style.borderLeft = "5px solid green";
+                break;
+            case "medium":
+                card.style.borderLeft = "5px solid orange";
+                break;
+            case "high":
+                card.style.borderLeft = "5px solid #D32F2F";
+                break;
+        }
+
         //点击删除按钮的事件
         const deleteBtn = card.querySelector(".taskDeleteBtn");
 
@@ -68,7 +82,7 @@ export class Render{
             .innerHTML = this.currentItem.tasks.length;
 
             //改变全部选择器的计数器
-            this.selectorAllNum.innerHTML = this.itemsArray.items
+            this.selectorAll.querySelector(".selectorAll>p").innerHTML = this.itemsArray.items
             .map(item => item.tasks)
             .flat().length;//flat方法只能对二维数组生效，由于item不是数组需要map提取使用
         })
@@ -120,7 +134,15 @@ export class Render{
             this.itemsArray.deleteItem(item.id);
 
             this.currentItem = 'ALL';//删除card的时候指向'全部选择器'
-            this.renderSelector(this.currentItem, this.itemsArray.items)//然后刷新页面
+            
+            //改变全部选择器的计数器
+            this.selectorAll.querySelector(".selectorAll>p").innerHTML = this.itemsArray.items
+            .map(item => item.tasks)
+            .flat().length;
+
+            this.addCurrentItemActive();
+
+            this.renderSelector(this.currentItem)//然后刷新页面
         })
 
         //点击卡片的事件
@@ -128,7 +150,9 @@ export class Render{
             if (item != this.currentItem){
                 this.taskBox.innerHTML = "";
                 this.renderTasks(item);
+                this.removeCurrentItemActive();//删除当前卡片的active样式
                 this.currentItem = item;
+                this.addCurrentItemActive();//为当前卡片添加样式
                 this.headerItemName.textContent = item.name;
             }
         })
@@ -136,24 +160,40 @@ export class Render{
         this.itemBox.appendChild(card);
     }
 
-    // removeTask(id){
-    //     this.tasks = this.tasks.filter(task => task.id != id);
-    // }
-
     renderTasks(item){
         item.tasks.forEach(e => {
             this.addTask(e);
         });
     }
 
-    renderSelector(selector, items){
+    renderSelector(selector = "ALL"){
         switch (selector) {
-            case 'ALL':
+            case "ALL":
                 this.taskBox.innerHTML = '';
-                items.forEach((e) =>{
+                this.itemsArray.items.forEach((e) =>{
                     this.renderTasks(e);
                 })
                 break;
+        }
+    }
+
+    addCurrentItemActive(){
+        if (typeof this.currentItem != "string"){
+            this.itemBox.querySelector(`[data-id="${this.currentItem.id}"]`)
+            .classList.add("active");
+        }
+        else if (this.currentItem == "ALL"){
+            this.selectorAll.classList.add("active");
+        }
+    }
+
+    removeCurrentItemActive(){
+        if (typeof this.currentItem != "string"){
+        this.itemBox.querySelector(`[data-id="${this.currentItem.id}"]`)
+        .classList.remove("active");
+        }
+        else if (this.currentItem == "ALL"){
+            this.selectorAll.classList.remove("active");
         }
     }
 }

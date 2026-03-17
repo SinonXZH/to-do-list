@@ -19,3 +19,30 @@
     display: flex;
 }
 
+.sidebarItemCard:hover, .sidebarCheckCard:hover{
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.sidebarItemCard.active, .sidebarCheckCard.active{
+    background-color: rgba(173, 216, 230, 0.6);
+}
+
+.sidebarCheckCard:hover .checkCardIcon1,
+.sidebarCheckCard.active .checkCardIcon1{
+    background-image: url(../images/saber/home1.png);
+}
+
+.sidebarCheckCard:hover .checkCardIcon2,
+.sidebarCheckCard.active .checkCardIcon2{
+    background-image: url(../images/saber/today1.png);
+}
+
+.sidebarCheckCard:hover .checkCardIcon3,
+.sidebarCheckCard.active .checkCardIcon3{
+    background-image: url(../images/saber/star1.png);
+}
+
+/* ******************** */
+.sidebarSwich:hover{
+    background-image: url(../images/saber/sidebar1.svg);
+}

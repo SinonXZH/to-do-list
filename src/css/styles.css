@@ -10,9 +10,9 @@ body{
     z-index: 10;
     box-shadow: 4px 0 5px rgba(0,0,0,0.15);
     background-color: rgba(0,0,0,0.03);
-    max-width: 300px;
+    max-width: 280px;
     width: 20%;
-    padding: 20px;
+    padding: 20px 15px;
 }
 
 .sidebarAdminBox{
@@ -56,10 +56,6 @@ body{
     background-size: 25px;
 }
 
-.sidebarSwich:hover{
-    background-image: url(../images/saber/sidebar1.svg);
-}
-
 .addItemBtn{
     background-image: url(../images/saber/add.png);
 }
@@ -78,11 +74,13 @@ body{
 }
 
 .sidebarCheckCard, .sidebarItemCard{
-    height: 30px;
+    padding: 0 6px;
+    height: 33px;
     width: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
+    border-radius: 5px;
 }
 
 .sidebarCheckCard>p{
@@ -98,7 +96,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
-    right: 0;
+    right: 5px;
     width: 20px;
     height: 18px;
 }
@@ -115,7 +113,7 @@ body{
 
 .sidebarItemCard>p{
     position:absolute;
-    right: 0;
+    right: 5px;
     width: 20px;
     text-align: center;
     font-size: 12px;
@@ -133,25 +131,14 @@ body{
     background-image: url(../images/saber/home0.png);
 }
 
-.sidebarCheckCard:hover .checkCardIcon1{
-    background-image: url(../images/saber/home1.png);
-}
-
 .checkCardIcon2{
     background-image: url(../images/saber/today0.png);
-}
-
-.sidebarCheckCard:hover .checkCardIcon2{
-    background-image: url(../images/saber/today1.png);
 }
 
 .checkCardIcon3{
     background-image: url(../images/saber/star0.png);
 }
 
-.sidebarCheckCard:hover .checkCardIcon3{
-    background-image: url(../images/saber/star1.png);
-}
 .checkCardIcon4{
     background-image: url(../images/saber/list.png);
 }
@@ -219,7 +206,6 @@ main{
     width: 100%;
     border: 1px solid rgba(0,0,0,0.05);
     box-shadow: 1px 1px 5px rgb(205, 200, 200);
-    border-left: 5px solid red;
     border-radius: 20px;
 }
 
