@@ -4,8 +4,12 @@ export class Render{
         this.itemsArray = items;
         this.currentItem = null;
         this.currentTask = null;
+
         this.taskBox = document.querySelector("main");
         this.itemBox = document.querySelector(".sidebarItemBox");
+        this.selectorAllNum = document.querySelector(".selectorAllNum");
+        this.headerItemName = document.querySelector(".headerItemName");
+        
         if (!this.taskBox || !this.itemBox) {
         console.error("taskBox 或 itemBox 没有正确加载");
         }
@@ -57,13 +61,16 @@ export class Render{
                 this.itemsArray.items.find(item => item.id == task.itemId).deleteTask(task.id);
             }
 
-            //刷新计数器
-            this.itemBox.querySelector('data')
-            
-            //通过dom中card的id和当前item的id找到对应计数器并改变
-            this.itemBox.querySelector(`[data-id="${task.itemId.id}"]`)
+            //改变计数器
+            //找到对应item的计数器并改变
+            this.itemBox.querySelector(`[data-id="${task.itemId}"]`)
             .querySelector(".sidebarCardNum")
             .innerHTML = this.currentItem.tasks.length;
+
+            //改变全部选择器的计数器
+            this.selectorAllNum.innerHTML = this.itemsArray.items
+            .map(item => item.tasks)
+            .flat().length;//flat方法只能对二维数组生效，由于item不是数组需要map提取使用
         })
 
         const taskChangeBtn = card.querySelector(".taskChangeBtn");
@@ -122,6 +129,7 @@ export class Render{
                 this.taskBox.innerHTML = "";
                 this.renderTasks(item);
                 this.currentItem = item;
+                this.headerItemName.textContent = item.name;
             }
         })
 

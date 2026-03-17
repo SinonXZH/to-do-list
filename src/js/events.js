@@ -37,7 +37,7 @@ function addTask (){
 
     // 关闭任务表单
     taskModelWrap.addEventListener('click', (e)=>{
-        if (e.target == e.currentTarget || e.target == taskFormCannalBtn || e.target == taskFormSubmitBtn){
+        if (e.target == e.currentTarget || e.target == taskFormCannalBtn){//这里不能直接添加submit事件，会导致taskFormStatus锁死在“Add”
             taskModelWrap.classList.remove('visible');
             render.taskFormStatus = "Add";
         }
@@ -68,6 +68,11 @@ function addTask (){
         render.itemBox.querySelector(`[data-id="${render.currentItem.id}"]`)
         .querySelector(".sidebarCardNum")
         .innerHTML = render.currentItem.tasks.length;
+
+        //后续可以打包成render的内部函数
+        render.selectorAllNum.innerHTML = render.itemsArray.items
+        .map(item => item.tasks)
+        .flat().length;
         }
 
         //修改状态时候的任务表单
@@ -122,7 +127,9 @@ function addItem (){
 
         render.currentItem = newItem;
 
+        render.taskBox.innerHTML = "";//创建新项目时直接清空
         render.renderTasks(newItem);
+        render.headerItemName.textContent = newItem.name;
 
         itemModelWrap.classList.remove('visible');
     })
@@ -141,6 +148,8 @@ function defaultSet (){
 
     render.currentItem = defaultItem;
     render.currentTask = defaultTask;
+
+    console.log(render.currentItem,render.currentTask);
 }
 
 
