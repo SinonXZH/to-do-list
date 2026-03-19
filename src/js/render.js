@@ -1,19 +1,24 @@
 //render.js
+import { format, parse, isEqual , startOfDay } from "date-fns";
+
 export class Render{
     constructor (items){
         this.itemsArray = items;
         this.currentItem = null;
         this.currentTask = null;
+        this.currentDate = startOfDay(new Date());
 
         this.taskBox = document.querySelector("main");
         this.itemBox = document.querySelector(".sidebarItemBox");
-
-        this.selectorAll = document.querySelector(".selectorAll");
-        this.headerItemName = document.querySelector(".headerItemName");
-        
         if (!this.taskBox || !this.itemBox ) {
         console.error("taskBox 或 itemBox 没有正确加载");
         }
+
+        this.selectorAll = document.querySelector(".selectorAll");
+        this.selectorToday = document.querySelector(".selectorToday");
+        this.selectorTodayNum = 1;//一个默认任务
+
+        this.headerItemName = document.querySelector(".headerItemName");
         
         this.taskFormStatus = "Add";
     }
@@ -31,7 +36,7 @@ export class Render{
                     <p class="taskDescribe">：${task.describe}</p>
                 </div>
                 <div>
-                    <p class="taskData">${task.date}</p>
+                    <p class="taskData">${format(task.date, 'M月d日')}</p>
                 </div>
             </div>
         </div>
@@ -81,10 +86,16 @@ export class Render{
             .querySelector(".sidebarCardNum")
             .innerHTML = this.currentItem.tasks.length;
 
-            //改变全部选择器的计数器
+            //改变全部选择器的计数器,改成变量储存然后增减可以节省性能,但是我懒得改了
             this.selectorAll.querySelector(".selectorAll>p").innerHTML = this.itemsArray.items
             .map(item => item.tasks)
             .flat().length;//flat方法只能对二维数组生效，由于item不是数组需要map提取使用
+
+            //改变今天选择器的计数器
+            if (isEqual(task.date, this.currentDate)){
+            this.selectorTodayNum--;
+            this.selectorToday.querySelector(".selectorToday>p").innerHTML = this.selectorTodayNum;
+            }
         })
 
         const taskChangeBtn = card.querySelector(".taskChangeBtn");
@@ -140,6 +151,10 @@ export class Render{
             .map(item => item.tasks)
             .flat().length;
 
+            //改变今天选择器的计数器
+            this.selectorTodayNum+=item.tasks.filter(task => isEqual(task.date, this.currentDate)).length;
+            this.selectorToday.querySelector(".selectorToday>p").innerHTML = this.selectorTodayNum;
+
             this.addCurrentItemActive();
 
             this.renderSelector(this.currentItem)//然后刷新页面
@@ -166,7 +181,7 @@ export class Render{
         });
     }
 
-    renderSelector(selector = "ALL"){
+    renderSelector(selector = "A"){
         switch (selector) {
             case "ALL":
                 this.taskBox.innerHTML = '';
@@ -174,26 +189,49 @@ export class Render{
                     this.renderTasks(e);
                 })
                 break;
+            case "TODAY":
+                this.taskBox.innerHTML = '';
+                this.itemsArray.items.forEach((item) =>{
+                    item.tasks.forEach((task) =>{
+                        if (isEqual(task.date, this.currentDate)){
+                            this.addTask(task);
+                        }
+                    })
+                })
         }
     }
 
     addCurrentItemActive(){
-        if (typeof this.currentItem != "string"){
+        switch (true){
+
+        case (typeof this.currentItem != "string"):
             this.itemBox.querySelector(`[data-id="${this.currentItem.id}"]`)
             .classList.add("active");
-        }
-        else if (this.currentItem == "ALL"){
+            break;
+
+        case (this.currentItem == "ALL"):
             this.selectorAll.classList.add("active");
+            break;
+
+        case (this.currentItem == "TODAY"):
+            this.selectorToday.classList.add("active");
+            break;
         }
     }
 
     removeCurrentItemActive(){
-        if (typeof this.currentItem != "string"){
-        this.itemBox.querySelector(`[data-id="${this.currentItem.id}"]`)
-        .classList.remove("active");
-        }
-        else if (this.currentItem == "ALL"){
+        switch (true){
+
+        case (typeof this.currentItem != "string"):
+            this.itemBox.querySelector(`[data-id="${this.currentItem.id}"]`)
+            .classList.remove("active");
+            break;
+        case (this.currentItem == "ALL"):
             this.selectorAll.classList.remove("active");
-        }
+            break;
+        case (this.currentItem == "TODAY"):
+            this.selectorToday.classList.remove("active");
+            break;
+        }   
     }
 }

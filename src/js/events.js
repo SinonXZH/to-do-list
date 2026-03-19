@@ -1,7 +1,8 @@
 //events.js
 
-import {Render} from "../js/render.js";
-import {Task, Item, Items} from "../js/task.js";
+import { Render } from "../js/render.js";
+import { Task, Item, Items } from "../js/task.js";
+import { format, parse , isEqual} from "date-fns";
 
 
 
@@ -49,32 +50,43 @@ function addTask (){
 
         e.preventDefault();
         
+
         //添加状态时候的任务表单
         if (render.taskFormStatus == "Add"){
 
-        const data = Object.fromEntries(new FormData(taskForm));
-        const newTask = new Task(
-            data.title,
-            data.describe,
-            data.date,
-            data.importance,
-            render.currentItem.id
-        )
+            const data = Object.fromEntries(new FormData(taskForm));
+            const newTask = new Task(
+                data.title,
+                data.describe,
+                parse(data.date, 'yyyy-MM-dd', new Date()),
+                data.importance,
+                render.currentItem.id
+            )
 
-        render.currentItem.tasks.push(newTask);//添加任务到item数组中
+            console.log(newTask.date);
 
-        render.addTask(newTask);
+            render.currentItem.tasks.push(newTask);//添加任务到item数组中
 
-        //通过dom中card的id和当前item的id找到对应计数器并改变
-        render.itemBox.querySelector(`[data-id="${render.currentItem.id}"]`)
-        .querySelector(".sidebarCardNum")
-        .innerHTML = render.currentItem.tasks.length;
+            render.addTask(newTask);
 
-        //后续可以打包成render的内部函数
-        render.selectorAll.querySelector(".selectorAll>p").innerHTML = render.itemsArray.items
-        .map(item => item.tasks)
-        .flat().length;
+            //通过dom中card的id和当前item的id找到对应计数器并改变
+            render.itemBox.querySelector(`[data-id="${render.currentItem.id}"]`)
+            .querySelector(".sidebarCardNum")
+            .innerHTML = render.currentItem.tasks.length;
+            //后续可以打包成render的内部函数
+            render.selectorAll.querySelector(".selectorAll>p").innerHTML = render.itemsArray.items
+            .map(item => item.tasks)
+            .flat().length;
+
+            //修改今天计数器
+            if (isEqual(newTask.date, render.currentDate)){
+
+                render.selectorTodayNum++;  
+                render.selectorToday.querySelector(".selectorToday>p").innerHTML = render.selectorTodayNum;
+            }
+    
         }
+
 
         //修改状态时候的任务表单
         //可以再存储一个currentCard提升性能，但是提升不大,这里直接全部刷新
@@ -90,8 +102,6 @@ function addTask (){
             render.taskBox.innerHTML = "";
             render.renderTasks(render.currentItem);
         }
-
-        console.log(render.itemsArray.items)
     })
 }
 
@@ -137,13 +147,14 @@ function addItem (){
         render.headerItemName.textContent = newItem.name;
 
         itemModelWrap.classList.remove('visible');
+
     })
 }
 
 function defaultSet (){
 
     const defaultItem = new Item("默认项目", "black");
-    const defaultTask = new Task("默认任务", "四处点击试试吧!", "3月16日", "low", defaultItem.id);
+    const defaultTask = new Task("默认任务", "四处点击试试吧!", parse("2026-03-17", 'yyyy-MM-dd', new Date()), "low", defaultItem.id);
 
     defaultItem.tasks.push(defaultTask);
     render.itemsArray.items.push(defaultItem);
@@ -154,8 +165,6 @@ function defaultSet (){
     render.currentItem = defaultItem;
     render.currentTask = defaultTask;
     render.addCurrentItemActive();
-
-    console.log(render.currentItem,render.currentTask);
 }
 
 function selector (){
@@ -164,9 +173,19 @@ function selector (){
         render.taskBox.innerHTML = "";
         render.currentItem = "ALL";
         render.addCurrentItemActive();
-        render.renderSelector();
+        render.renderSelector("ALL");
         render.headerItemName.textContent = "所有";
     })
+
+    render.selectorToday.addEventListener("click", ()=>{
+        render.removeCurrentItemActive();
+        render.taskBox.innerHTML = "";
+        render.currentItem = "TODAY";
+        render.addCurrentItemActive();
+        render.renderSelector("TODAY");
+        render.headerItemName.textContent = "今天";
+    })
+
 }
 
 
