@@ -75,10 +75,8 @@ function addTask (){
             render.itemBox.querySelector(`[data-id="${render.currentItem.id}"]`)
             .querySelector(".sidebarCardNum")
             .innerHTML = render.currentItem.tasks.length;
-            //后续可以打包成render的内部函数
-            render.selectorAll.querySelector(".selectorAll>p").innerHTML = render.itemsArray.items
-            .map(item => item.tasks)
-            .flat().length;
+
+            render.renewSelectorAllNum();
 
             //修改今天计数器
             if (isEqual(startOfDay(newTask.date), render.currentDate)){
@@ -105,7 +103,8 @@ function addTask (){
             render.renderTasks(render.currentItem);
         }
 
-        console.log(render.selectorTodayNum);
+        console.log(render.itemsArray.items);
+        console.log(render.currentItem);11
     })
 }
 
@@ -161,30 +160,40 @@ function defaultSet (){
     //页面卸载时候的行为
     window.addEventListener('beforeunload', (e)=>{
         localStorage.setItem('items', JSON.stringify(render.itemsArray.items));
-        localStorage.setItem('selectorTodayNum', JSON.stringify(render.selectorTodayNum));
     })
 
     //页面加载时候的行为
     window.addEventListener('load', (e)=>{
         const savedItems = JSON.parse(localStorage.getItem('items'));
 
-        render.selectorTodayNum = JSON.parse(localStorage.getItem('selectorTodayNum')) || 1;
-
         //如果有储存数据
         if (savedItems && savedItems.length > 0){
-            savedItems.forEach((e) => {
-                render.addItem(e);
+            //对每一个item进行初始化
+            savedItems.forEach((itemData) =>{
+            const item = new Item(itemData.name, itemData.color);
+            item.tasks = itemData.tasks.map(taskData => new Task(taskData.title, taskData.describe, taskData.date, taskData.importance, item.id));
+            render.addItem(item);
+            render.itemsArray.items.push(item);
             });
-            render.itemsArray.items = savedItems;
+
             render.currentItem = 'ALL';
             render.addCurrentItemActive();
             render.renderSelector('ALL');
-            
+
+            //更新今天选择器的计数器
+            render.selectorTodayNum = render.itemsArray.items
+            .map(item => item.tasks)
+            .flat()
+            .filter(task => isEqual(startOfDay(task.date), render.currentDate)).length;
+
             render.selectorToday.querySelector(".selectorToday>p").innerHTML = render.selectorTodayNum;
+            
             render.renewSelectorAllNum();
         }
+
         //如果没有加载数据
         else{
+            console.log("没有储存数据，正在创建默认项目和任务");
 
             const defaultItem = new Item("默认项目", "black");
             const defaultTask = new Task("默认任务", "四处点击试试吧!", startOfDay(new Date()), "low", defaultItem.id);
@@ -198,7 +207,9 @@ function defaultSet (){
             render.currentItem = defaultItem;
             render.currentTask = defaultTask;
             render.addCurrentItemActive();
+            render.selectorTodayNum = 1;
         }
+
     })
 }
 

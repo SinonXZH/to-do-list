@@ -16,7 +16,7 @@ export class Render{
 
         this.selectorAll = document.querySelector(".selectorAll");
         this.selectorToday = document.querySelector(".selectorToday");
-        this.selectorTodayNum = 1;
+        this.selectorTodayNum = 0;
 
         this.headerItemName = document.querySelector(".headerItemName");
         
