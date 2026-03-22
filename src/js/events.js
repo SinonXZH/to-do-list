@@ -16,7 +16,6 @@ export function InitEvents (){
     addItem();
     defaultSet();
     selector();
-    console.log(render.selectorTodayNum);
 }
 
 function addTask (){
@@ -78,11 +77,17 @@ function addTask (){
 
             render.renewSelectorAllNum();
 
+            //有重复可以想办法放到外面
             //修改今天计数器
             if (isEqual(startOfDay(newTask.date), render.currentDate)){
-
                 render.selectorTodayNum++;  
                 render.selectorToday.querySelector(".selectorToday>p").innerHTML = render.selectorTodayNum;
+            }
+
+            //修改重要计数器
+            if (newTask.importance == "high"){
+                render.selectorImportantNum++;
+                render.selectorImportant.querySelector(".selectorImportant>p").innerHTML = render.selectorImportantNum;
             }
     
         }
@@ -96,15 +101,33 @@ function addTask (){
 
             render.currentTask.title = data.title;
             render.currentTask.describe = data.describe;
-            render.currentTask.date = data.date;
+            render.currentTask.date = startOfDay(data.date ? parse(data.date, 'yyyy-MM-dd', new Date()) : new Date());
             render.currentTask.importance = data.importance;
 
             render.taskBox.innerHTML = "";
-            render.renderTasks(render.currentItem);
-        }
 
-        console.log(render.itemsArray.items);
-        console.log(render.currentItem);11
+            if (typeof render.currentItem != "string"){
+                render.renderTasks(render.currentItem);
+            }
+            else{
+                render.renderSelector(render.currentItem);
+            }
+
+            //修改今天计数器
+            if (isEqual(startOfDay(render.currentTask.date), render.currentDate)){
+                render.selectorTodayNum++;  
+                render.selectorToday.querySelector(".selectorToday>p").innerHTML = render.selectorTodayNum;
+            }
+
+            //修改重要计数器
+            if (render.currentTask.importance == "high"){
+                render.selectorImportantNum++;
+                render.selectorImportant.querySelector(".selectorImportant>p").innerHTML = render.selectorImportantNum;
+            }
+
+            taskModelWrap.classList.remove('visible');
+            render.taskFormStatus = "Add";
+        }
     })
 }
 
@@ -171,7 +194,7 @@ function defaultSet (){
             //对每一个item进行初始化
             savedItems.forEach((itemData) =>{
             const item = new Item(itemData.name, itemData.color);
-            item.tasks = itemData.tasks.map(taskData => new Task(taskData.title, taskData.describe, taskData.date, taskData.importance, item.id));
+            item.tasks = itemData.tasks.map(taskData => new Task(taskData.title, taskData.describe, taskData.date, taskData.importance, item.id, taskData.status));
             render.addItem(item);
             render.itemsArray.items.push(item);
             });
@@ -185,9 +208,22 @@ function defaultSet (){
             .map(item => item.tasks)
             .flat()
             .filter(task => isEqual(startOfDay(task.date), render.currentDate)).length;
-
             render.selectorToday.querySelector(".selectorToday>p").innerHTML = render.selectorTodayNum;
             
+            //更新重要选择器的计数器
+            render.selectorImportantNum = render.itemsArray.items
+            .map(item => item.tasks)
+            .flat()
+            .filter(task => task.importance == "high").length;
+            render.selectorImportant.querySelector(".selectorImportant>p").innerHTML = render.selectorImportantNum;
+
+            //更新完成选择器的计数器
+            render.selectorDoneNum = render.itemsArray.items
+            .map(item => item.tasks)
+            .flat()
+            .filter(task => task.status).length;
+            render.selectorDone.querySelector(".selectorDone>p").innerHTML = render.selectorDoneNum;
+
             render.renewSelectorAllNum();
         }
 
@@ -232,6 +268,23 @@ function selector (){
         render.headerItemName.textContent = "今天";
     })
 
+    render.selectorDone.addEventListener("click", ()=>{
+        render.removeCurrentItemActive();
+        render.taskBox.innerHTML = "";
+        render.currentItem = "DONE";
+        render.addCurrentItemActive();
+        render.renderSelector("DONE");
+        render.headerItemName.textContent = "已完成";
+    })
+
+    render.selectorImportant.addEventListener("click", ()=>{
+        render.removeCurrentItemActive();
+        render.taskBox.innerHTML = "";
+        render.currentItem = "IMPORTANT";
+        render.addCurrentItemActive();
+        render.renderSelector("IMPORTANT");
+        render.headerItemName.textContent = "重要";
+    })
 }
 
 

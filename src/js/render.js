@@ -17,6 +17,11 @@ export class Render{
         this.selectorAll = document.querySelector(".selectorAll");
         this.selectorToday = document.querySelector(".selectorToday");
         this.selectorTodayNum = 0;
+        this.selectorDone = document.querySelector(".selectorDone");
+        this.selectorDoneNum = 0;
+        this.selectorImportant = document.querySelector(".selectorImportant");
+        this.selectorImportantNum = 0;
+
 
         this.headerItemName = document.querySelector(".headerItemName");
         
@@ -65,6 +70,17 @@ export class Render{
                 break;
         }
 
+        if (task.status){
+            card.style.textDecoration = "line-through";
+            card.style.opacity = "0.6";
+            card.querySelector(".taskStatus").checked = true;
+        }
+
+        card.addEventListener('click', () =>{
+            console.log(task);
+        });
+
+
         //点击删除按钮的事件
         const deleteBtn = card.querySelector(".taskDeleteBtn");
 
@@ -92,9 +108,24 @@ export class Render{
             .flat().length;//flat方法只能对二维数组生效，由于item不是数组需要map提取使用
 
             //改变今天选择器的计数器
-            if (isEqual(task.date, this.currentDate)){
+            if (isEqual(startOfDay(task.date), this.currentDate)){
             this.selectorTodayNum--;
             this.selectorToday.querySelector(".selectorToday>p").innerHTML = this.selectorTodayNum;
+            }
+
+            if (task.status){
+                this.selectorDoneNum--;
+                this.selectorDone.querySelector(".selectorDone>p").innerHTML = this.selectorDoneNum;
+            }
+
+            if (task.importance == "high"){
+                this.selectorImportantNum--;
+                this.selectorImportant.querySelector(".selectorImportant>p").innerHTML = this.selectorImportantNum;
+            }
+
+            //如果在selector中则刷新页面
+            if (typeof this.currentItem == "string"){
+                this.renderSelector(this.currentItem);
             }
         })
 
@@ -102,7 +133,6 @@ export class Render{
         
         //点击修改按钮的事件
         const taskModelWrap = document.querySelector(".taskModelWrap");
-
         //呼出表单并改变表单状态和任务的指针
         taskChangeBtn.addEventListener('click', () =>{
             taskModelWrap.classList.add('visible');
@@ -110,6 +140,25 @@ export class Render{
             this.currentTask = task;
         })
 
+        //点击完成任务卡片的事件
+        const taskStatus = card.querySelector(".taskStatus");
+
+        taskStatus.addEventListener('change', () =>{
+            if (taskStatus.checked){
+                card.style.textDecoration = "line-through";
+                card.style.opacity = "0.6";
+                this.selectorDoneNum++;
+                this.selectorDone.querySelector(".selectorDone>p").innerHTML = this.selectorDoneNum;
+            }
+            else{
+                card.style.textDecoration = "none";
+                card.style.opacity = "1";
+                this.selectorDoneNum--;
+                this.selectorDone.querySelector(".selectorDone>p").innerHTML = this.selectorDoneNum;
+            }
+            task.status = taskStatus.checked;
+        })
+        
         this.taskBox.appendChild(card);
     }
     
@@ -154,6 +203,14 @@ export class Render{
             this.selectorTodayNum+=item.tasks.filter(task => isEqual(task.date, this.currentDate)).length;
             this.selectorToday.querySelector(".selectorToday>p").innerHTML = this.selectorTodayNum;
 
+            //改变已完成选择器的计数器
+            this.selectorDoneNum-=item.tasks.filter(task => task.status).length;
+            this.selectorDone.querySelector(".selectorDone>p").innerHTML = this.selectorDoneNum;
+
+            //改变重要选择器的计数器
+            this.selectorImportantNum-=item.tasks.filter(task => task.importance == "high").length;
+            this.selectorImportant.querySelector(".selectorImportant>p").innerHTML = this.selectorImportantNum;
+
             this.addCurrentItemActive();
 
             this.renderSelector(this.currentItem)//然后刷新页面
@@ -192,11 +249,32 @@ export class Render{
                 this.taskBox.innerHTML = '';
                 this.itemsArray.items.forEach((item) =>{
                     item.tasks.forEach((task) =>{
-                        if (isEqual(task.date, this.currentDate)){
+                        if (isEqual(startOfDay(task.date), this.currentDate)){
                             this.addTask(task);
                         }
                     })
                 })
+                break;
+            case "DONE":
+                this.taskBox.innerHTML = '';
+                this.itemsArray.items.forEach((item) =>{
+                    item.tasks.forEach((task) =>{
+                        if (task.status){
+                            this.addTask(task);
+                        }
+                    })
+                })
+                break;
+            case "IMPORTANT":
+                this.taskBox.innerHTML = '';
+                this.itemsArray.items.forEach((item) =>{
+                    item.tasks.forEach((task) =>{
+                        if (task.importance == "high"){
+                            this.addTask(task);
+                        }
+                    })
+                })
+                break;
         }
     }
 
@@ -215,6 +293,13 @@ export class Render{
         case (this.currentItem == "TODAY"):
             this.selectorToday.classList.add("active");
             break;
+        
+        case (this.currentItem == "DONE"):
+            this.selectorDone.classList.add("active");
+            break;
+        case (this.currentItem == "IMPORTANT"):
+            this.selectorImportant.classList.add("active");
+            break;
         }
     }
 
@@ -231,7 +316,13 @@ export class Render{
         case (this.currentItem == "TODAY"):
             this.selectorToday.classList.remove("active");
             break;
-        }   
+        case (this.currentItem == "DONE"):
+            this.selectorDone.classList.remove("active");
+            break;
+        case (this.currentItem == "IMPORTANT"):
+            this.selectorImportant.classList.remove("active");
+            break;
+        }
     }
 
     renewSelectorAllNum(){
