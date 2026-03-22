@@ -16,7 +16,7 @@ export class Render{
 
         this.selectorAll = document.querySelector(".selectorAll");
         this.selectorToday = document.querySelector(".selectorToday");
-        this.selectorTodayNum = 1;//一个默认任务
+        this.selectorTodayNum = 1;
 
         this.headerItemName = document.querySelector(".headerItemName");
         
@@ -145,11 +145,10 @@ export class Render{
             this.itemsArray.deleteItem(item.id);
 
             this.currentItem = 'ALL';//删除card的时候指向'全部选择器'
+            this.addCurrentItemActive();
             
             //改变全部选择器的计数器
-            this.selectorAll.querySelector(".selectorAll>p").innerHTML = this.itemsArray.items
-            .map(item => item.tasks)
-            .flat().length;
+            this.renewSelectorAllNum();
 
             //改变今天选择器的计数器
             this.selectorTodayNum+=item.tasks.filter(task => isEqual(task.date, this.currentDate)).length;
@@ -181,7 +180,7 @@ export class Render{
         });
     }
 
-    renderSelector(selector = "A"){
+    renderSelector(selector = "ALL"){
         switch (selector) {
             case "ALL":
                 this.taskBox.innerHTML = '';
@@ -233,5 +232,11 @@ export class Render{
             this.selectorToday.classList.remove("active");
             break;
         }   
+    }
+
+    renewSelectorAllNum(){
+        this.selectorAll.querySelector(".selectorAll>p").innerHTML = this.itemsArray.items
+        .map(item => item.tasks)
+        .flat().length;
     }
 }

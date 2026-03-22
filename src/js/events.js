@@ -2,7 +2,7 @@
 
 import { Render } from "../js/render.js";
 import { Task, Item, Items } from "../js/task.js";
-import { format, parse , isEqual} from "date-fns";
+import { format, parse, isEqual, startOfDay } from "date-fns";
 
 
 
@@ -16,6 +16,7 @@ export function InitEvents (){
     addItem();
     defaultSet();
     selector();
+    console.log(render.selectorTodayNum);
 }
 
 function addTask (){
@@ -28,6 +29,9 @@ function addTask (){
 
     // 打开任务表单
     openTaskFormBtn.addEventListener('click', () => {
+        
+        console.log(render.selectorTodayNum);
+
         if (typeof render.currentItem != "string"){
             taskModelWrap.classList.add('visible');
             render.taskFormStatus = "Add";
@@ -58,12 +62,10 @@ function addTask (){
             const newTask = new Task(
                 data.title,
                 data.describe,
-                parse(data.date, 'yyyy-MM-dd', new Date()),
+                startOfDay(data.date ? parse(data.date, 'yyyy-MM-dd', new Date()) : new Date()),
                 data.importance,
                 render.currentItem.id
             )
-
-            console.log(newTask.date);
 
             render.currentItem.tasks.push(newTask);//添加任务到item数组中
 
@@ -79,7 +81,7 @@ function addTask (){
             .flat().length;
 
             //修改今天计数器
-            if (isEqual(newTask.date, render.currentDate)){
+            if (isEqual(startOfDay(newTask.date), render.currentDate)){
 
                 render.selectorTodayNum++;  
                 render.selectorToday.querySelector(".selectorToday>p").innerHTML = render.selectorTodayNum;
@@ -102,6 +104,8 @@ function addTask (){
             render.taskBox.innerHTML = "";
             render.renderTasks(render.currentItem);
         }
+
+        console.log(render.selectorTodayNum);
     })
 }
 
@@ -152,19 +156,50 @@ function addItem (){
 }
 
 function defaultSet (){
+    // localStorage.clear()
 
-    const defaultItem = new Item("默认项目", "black");
-    const defaultTask = new Task("默认任务", "四处点击试试吧!", parse("2026-03-17", 'yyyy-MM-dd', new Date()), "low", defaultItem.id);
+    //页面卸载时候的行为
+    window.addEventListener('beforeunload', (e)=>{
+        localStorage.setItem('items', JSON.stringify(render.itemsArray.items));
+        localStorage.setItem('selectorTodayNum', JSON.stringify(render.selectorTodayNum));
+    })
 
-    defaultItem.tasks.push(defaultTask);
-    render.itemsArray.items.push(defaultItem);
+    //页面加载时候的行为
+    window.addEventListener('load', (e)=>{
+        const savedItems = JSON.parse(localStorage.getItem('items'));
 
-    render.addItem(defaultItem);
-    render.addTask(defaultTask);
+        render.selectorTodayNum = JSON.parse(localStorage.getItem('selectorTodayNum')) || 1;
 
-    render.currentItem = defaultItem;
-    render.currentTask = defaultTask;
-    render.addCurrentItemActive();
+        //如果有储存数据
+        if (savedItems && savedItems.length > 0){
+            savedItems.forEach((e) => {
+                render.addItem(e);
+            });
+            render.itemsArray.items = savedItems;
+            render.currentItem = 'ALL';
+            render.addCurrentItemActive();
+            render.renderSelector('ALL');
+            
+            render.selectorToday.querySelector(".selectorToday>p").innerHTML = render.selectorTodayNum;
+            render.renewSelectorAllNum();
+        }
+        //如果没有加载数据
+        else{
+
+            const defaultItem = new Item("默认项目", "black");
+            const defaultTask = new Task("默认任务", "四处点击试试吧!", startOfDay(new Date()), "low", defaultItem.id);
+
+            defaultItem.tasks.push(defaultTask);
+            render.itemsArray.items.push(defaultItem);
+
+            render.addItem(defaultItem);
+            render.addTask(defaultTask);
+
+            render.currentItem = defaultItem;
+            render.currentTask = defaultTask;
+            render.addCurrentItemActive();
+        }
+    })
 }
 
 function selector (){
