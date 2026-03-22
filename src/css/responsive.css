@@ -46,3 +46,21 @@
 .sidebarSwich:hover{
     background-image: url(../images/saber/sidebar1.svg);
 }
+
+.sidebarCheckCard, .sidebarItemCard, .taskDeleteBtn, .taskChangeBtn, .headerAddTaskBtn, .taskStatus, .addItemBtn{
+    cursor: pointer;
+}
+
+.sidebarAdminLeft{
+    cursor: default;
+}
+
+.taskDeleteBtn:hover, .taskChangeBtn:hover, .addItemBtn:hover{
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    /* 我懒得改了 */
+}
+
+.headerAddTaskBtn:hover{
+    background-color: #1a66e0;
+}
